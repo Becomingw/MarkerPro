@@ -4,6 +4,7 @@ import StarterKit from '@tiptap/starter-kit'
 import { Markdown } from 'tiptap-markdown'
 import { InsertionMark } from './extensions/InsertionMark'
 import { CommentMark } from './extensions/CommentMark'
+import { exportReviewMarkdown, importReviewMarkdown } from './criticmark'
 import {
   Bold,
   Italic,
@@ -156,13 +157,13 @@ function App() {
     const next = !showMarkdown
     setShowMarkdown(next)
     if (next) {
-      setMarkdownOutput((editor.storage as any).markdown.getMarkdown())
+      setMarkdownOutput(exportReviewMarkdown(editor.state.doc, comments))
     }
   }
 
   const exportMarkdown = () => {
     if (!editor) return
-    const md = (editor.storage as any).markdown.getMarkdown()
+    const md = exportReviewMarkdown(editor.state.doc, comments)
     const blob = new Blob([md], { type: 'text/markdown' })
     const url = URL.createObjectURL(blob)
     const a = document.createElement('a')
@@ -182,8 +183,12 @@ function App() {
       if (file && editor) {
         const reader = new FileReader()
         reader.onload = (re) => {
-          const text = re.target?.result as string
+          const raw = re.target?.result as string
+          const { text, comments: parsed } = importReviewMarkdown(raw)
           editor.commands.setContent(text)
+          if (parsed.length > 0) {
+            setComments(parsed.map(c => ({ ...c, timestamp: new Date() })))
+          }
         }
         reader.readAsText(file)
       }
