@@ -64,14 +64,14 @@ export const CommentMark = Mark.create<CommentOptions>({
 
     addCommands() {
         return {
-            setComment: (commentId) => ({ commands }) => {
+            setComment: (commentId: string) => ({ commands }: any) => {
                 return commands.setMark(this.name, { commentId })
             },
-            toggleComment: (commentId) => ({ commands }) => {
+            toggleComment: (commentId: string) => ({ commands }: any) => {
                 return commands.toggleMark(this.name, { commentId })
             },
-            unsetComment: (commentId) => ({ commands }) => {
-                return commands.unsetMark(this.name, { commentId })
+            unsetComment: (_commentId: string) => ({ commands }: any) => {
+                return commands.unsetMark(this.name)
             },
         }
     },

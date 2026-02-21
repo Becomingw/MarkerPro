@@ -156,13 +156,13 @@ function App() {
     const next = !showMarkdown
     setShowMarkdown(next)
     if (next) {
-      setMarkdownOutput(editor.storage.markdown.getMarkdown())
+      setMarkdownOutput((editor.storage as any).markdown.getMarkdown())
     }
   }
 
   const exportMarkdown = () => {
     if (!editor) return
-    const md = editor.storage.markdown.getMarkdown()
+    const md = (editor.storage as any).markdown.getMarkdown()
     const blob = new Blob([md], { type: 'text/markdown' })
     const url = URL.createObjectURL(blob)
     const a = document.createElement('a')
